@@ -1,0 +1,80 @@
+{
+  "name": "strfi",
+  "version": "1.0.0",
+  "description": "High-performance string utilities for Node.js, browsers, and CLI applications",
+  "main": "dist/cjs/index.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "require": "./dist/cjs/index.js",
+      "import": "./dist/esm/index.js"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "npm run clean && npm run build:esm && npm run build:cjs && npm run build:types",
+    "build:esm": "esbuild src/index.ts --bundle --minify --format=esm --outfile=dist/esm/index.js --target=es2020",
+    "build:cjs": "esbuild src/index.ts --bundle --minify --format=cjs --outfile=dist/cjs/index.js --target=es2020",
+    "build:types": "tsc --emitDeclarationOnly --outDir dist/types",
+    "clean": "rm -rf dist",
+    "test": "jest --coverage",
+    "test:watch": "jest --watch",
+    "lint": "eslint src --ext .ts",
+    "lint:fix": "eslint src --ext .ts --fix",
+    "prepublishOnly": "npm run lint && npm run test && npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sepehr-mohseni/strfi.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sepehr-mohseni/strfi/issues"
+  },
+  "homepage": "https://github.com/sepehr-mohseni/strfi#readme",
+  "keywords": [
+    "string",
+    "utilities",
+    "manipulation",
+    "text",
+    "unicode",
+    "i18n",
+    "locale",
+    "trim",
+    "case",
+    "slug",
+    "truncate",
+    "escape",
+    "sanitize",
+    "typescript",
+    "frontend",
+    "backend",
+    "cli",
+    "node",
+    "browser"
+  ],
+  "author": {
+    "name": "Sepehr Mohseni",
+    "email": "isepehrmohseni@gmail.com",
+    "url": "https://github.com/sepehr-mohseni"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.11.0",
+    "@typescript-eslint/eslint-plugin": "^6.19.0",
+    "@typescript-eslint/parser": "^6.19.0",
+    "esbuild": "^0.27.2",
+    "eslint": "^8.56.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.2",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

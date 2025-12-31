@@ -1,0 +1,11 @@
+src/
+tests/
+node_modules/
+coverage/
+*.log
+.DS_Store
+*.tgz
+.eslintrc.js
+jest.config.js
+tsconfig.json
+.gitignore
